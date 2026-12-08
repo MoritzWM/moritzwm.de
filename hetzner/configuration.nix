@@ -25,7 +25,7 @@ in
     sops-nix.nixosModules.sops
     ./disk-config.nix
     ./traefik.nix
-    ./nextcloud.nix
+    # ./nextcloud.nix
     ./authelia.nix
     ./immich.nix
     ./mealie.nix

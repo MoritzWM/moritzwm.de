@@ -20,6 +20,6 @@
         enable = true;
         group = "media";
         openFirewall = true;
-        settings.allowConfigWrite = true;
+        allowConfigWrite = true;
     };
 }

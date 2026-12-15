@@ -9,7 +9,7 @@
   };
 
   sops.templates."traefik_hetzner_env".content = ''
-    HETZNER_API_KEY=${config.sops.placeholder."traefik/hetzner_dns_token"}
+    HETZNER_API_TOKEN=${config.sops.placeholder."traefik/hetzner_dns_token"}
   '';
 
   systemd.services.traefik.serviceConfig.EnvironmentFile = config.sops.templates."traefik_hetzner_env".path;

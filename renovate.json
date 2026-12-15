@@ -5,7 +5,9 @@
     {
       "customType": "regex",
       "description": "Immich server and machine-learning version",
-      "fileMatch": ["^hetzner/immich\\.nix$"],
+      "managerFilePatterns": [
+        "/^hetzner/immich\\.nix$/"
+      ],
       "matchStrings": [
         "immichVersion = \"(?<currentValue>[^\"]+)\";"
       ],
@@ -15,7 +17,9 @@
     {
       "customType": "regex",
       "description": "Mealie version",
-      "fileMatch": ["^hetzner/mealie\\.nix$"],
+      "managerFilePatterns": [
+        "/^hetzner/mealie\\.nix$/"
+      ],
       "matchStrings": [
         "mealieVersion = \"(?<currentValue>[^\"]+)\";"
       ],
@@ -25,7 +29,9 @@
     {
       "customType": "regex",
       "description": "Actual server image tag",
-      "fileMatch": ["^hetzner/actual\\.nix$"],
+      "managerFilePatterns": [
+        "/^hetzner/actual\\.nix$/"
+      ],
       "matchStrings": [
         "image = \"docker\\.io/actualbudget/actual-server:(?<currentValue>[^\"]+)\";"
       ],
@@ -35,7 +41,9 @@
     {
       "customType": "regex",
       "description": "Paperless-ngx image tag",
-      "fileMatch": ["^hetzner/paperless\\.nix$"],
+      "managerFilePatterns": [
+        "/^hetzner/paperless\\.nix$/"
+      ],
       "matchStrings": [
         "image = \"ghcr\\.io/paperless-ngx/paperless-ngx:(?<currentValue>[^\"]+)\";"
       ],

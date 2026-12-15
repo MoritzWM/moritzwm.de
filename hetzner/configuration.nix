@@ -164,19 +164,13 @@ in
       "x-systemd.automount"
     ];
   };
-
-  virtualisation.vmVariant = {
-    virtualisation.sharedDirectories = {
-      sops-key = {
-        source = "$HOME/.config/sops/age";
-        target = "/var/lib/sops-nix";
-      };
-    };
-
-    users.users.vmuser = {
-        isNormalUser = true;
-        initialPassword = "vm";
-        extraGroups = [ "wheel" ];
-    };
+  system.autoUpgrade = {
+    enable = true;
+    flake = "github:MoritzWM/moritzwm.de#hetzner";
+    flags = [ "--refresh" "-L" ];
+    dates = "04:00";
+    randomizedDelaySec = "45min";
+    allowReboot = true;
+    rebootWindow = { lower = "03:00"; upper = "06:00"; };
   };
 }

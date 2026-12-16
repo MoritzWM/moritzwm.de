@@ -31,6 +31,7 @@ in
     ./paperless.nix
     ./actual.nix
     ./backup.nix
+    ./crowdsec.nix
   ];
   boot.loader.grub = {
     efiSupport = true;

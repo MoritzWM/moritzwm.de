@@ -45,6 +45,9 @@
         dnsChallenge.provider = "hetzner";
       };
 
+      # Access log for CrowdSec (common log format, parsed by crowdsecurity/traefik-logs)
+      accessLog.filePath = "/var/log/traefik/access.log";
+
       api = {
         dashboard = true;
         insecure = false;
@@ -59,5 +62,18 @@
   # Ensure Traefik data directory exists with correct permissions
   systemd.tmpfiles.rules = [
     "d /var/lib/traefik 0750 traefik traefik -"
+    "d /var/log/traefik 0750 traefik traefik -"
   ];
+
+  # Rotate the access log; Traefik reopens its log files on SIGUSR1.
+  services.logrotate.settings.traefik = {
+    files = "/var/log/traefik/*.log";
+    frequency = "daily";
+    rotate = 14;
+    compress = true;
+    delaycompress = true;
+    missingok = true;
+    notifempty = true;
+    postrotate = "${pkgs.systemd}/bin/systemctl kill -s USR1 traefik.service";
+  };
 }

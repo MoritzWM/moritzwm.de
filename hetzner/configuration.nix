@@ -85,7 +85,7 @@ in
     internalInterfaces = [ "ve-authelia" ];
     externalInterface = "enp1s0";
   };
-  system.stateVersion = "25.11";
+  system.stateVersion = "26.11";
   zramSwap.enable = true;
   services.openssh.hostKeys = [
     {

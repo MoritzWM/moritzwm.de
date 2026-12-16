@@ -11,6 +11,7 @@
       "crowdsecurity/traefik"
       "crowdsecurity/base-http-scenarios"
       "crowdsecurity/http-cve"
+      "LePresidente/authelia" # authelia-logs parser + authelia-bf brute-force scenario
     ];
 
     # Allow reading Traefik's access log (owned by the traefik group).
@@ -29,6 +30,16 @@
           source = "file";
           filenames = [ "/var/log/traefik/access.log" ];
           labels.type = "traefik";
+        }
+        {
+          # Authelia runs in the `authelia` NixOS container; read its journal from
+          # the host. Filters are passed straight to journalctl, so --directory works.
+          source = "journalctl";
+          journalctl_filter = [
+            "--directory=/var/lib/nixos-containers/authelia/var/log/journal"
+            "_SYSTEMD_UNIT=authelia-main.service"
+          ];
+          labels.type = "syslog";
         }
       ];
 

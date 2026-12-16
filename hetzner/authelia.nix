@@ -193,23 +193,6 @@ in
           identity_providers.oidc = {
             clients = [
               {
-                client_id = ''{{ secret "${config.sops.secrets."nextcloud/oidc_client_id".path}" }}'';
-                client_name = "Nextcloud";
-                client_secret = ''{{ secret "${config.sops.secrets."nextcloud/oidc_client_secret_hash".path}" }}'';
-                public = false;
-                authorization_policy = "one_factor";
-                consent_mode = "implicit";
-                require_pkce = true;
-                pkce_challenge_method = "S256";
-                redirect_uris = [ "https://cloud.moritzwm.de/apps/user_oidc/code" ];
-                scopes = [ "openid" "profile" "email" "groups" ];
-                response_types = [ "code" ];
-                grant_types = [ "authorization_code" ];
-                access_token_signed_response_alg = "none";
-                userinfo_signed_response_alg = "none";
-                token_endpoint_auth_method = "client_secret_post";
-              }
-              {
                 client_id = ''{{ secret "${config.sops.secrets."immich/oidc_client_id".path}" }}'';
                 client_name = "Immich";
                 client_secret = ''{{ secret "${config.sops.secrets."immich/oidc_client_secret_hash".path}" }}'';

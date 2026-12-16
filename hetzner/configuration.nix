@@ -25,7 +25,6 @@ in
     sops-nix.nixosModules.sops
     ./disk-config.nix
     ./traefik.nix
-    # ./nextcloud.nix
     ./authelia.nix
     ./immich.nix
     ./mealie.nix
@@ -83,7 +82,7 @@ in
   ];
   networking.nat = {
     enable = true;
-    internalInterfaces = [ "ve-authelia" "ve-nextcloud" ];
+    internalInterfaces = [ "ve-authelia" ];
     externalInterface = "enp1s0";
   };
   system.stateVersion = "25.11";

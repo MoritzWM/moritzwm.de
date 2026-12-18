@@ -7,7 +7,7 @@ let
   # image) because the previous native NixOS install ran PostgreSQL 17 — this keeps the
   # major version identical so a logical pg_dump/restore is a clean same-version restore
   # instead of an unsupported downgrade. Immich supports PG14-17.
-  postgresImage = "ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade";
+  postgresImage = "ghcr.io/immich-app/postgres:19-vectorchord1.5.0";
   redisImage = "docker.io/valkey/valkey:9.1.0";
 
   # Media (photos/videos/thumbs/encoded-video/profile). Same Storage Box path the native

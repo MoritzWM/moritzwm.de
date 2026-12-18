@@ -1,7 +1,7 @@
 { config, pkgs, lib, ... }:
 let
   # Pin the Immich release. Bump this to upgrade (see https://github.com/immich-app/immich/releases).
-  immichVersion = "v3.4.3";
+  immichVersion = "v4.0.0";
 
   # PostgreSQL image. We use the PG17 VectorChord variant (NOT the guide's default PG14
   # image) because the previous native NixOS install ran PostgreSQL 17 — this keeps the
@@ -16,6 +16,10 @@ let
 
   # Database data dir. MUST be on local disk — network shares are unsupported for Postgres.
   dbDataLocation = "/var/lib/immich-postgres";
+
+  # Server cache (new in v4, e.g. reverse-geocoding data). Ephemeral, but should be on
+  # fast local storage rather than the CIFS Storage Box.
+  cacheLocation = "/var/lib/immich-cache";
 
   dbUser = "immich"; # matches the role that owns the objects in the dump
   dbName = "immich";
@@ -78,6 +82,7 @@ in
   systemd.tmpfiles.rules = [
     "d ${dbDataLocation} 0700 999 999 - -"
     "Z ${dbDataLocation} - 999 999 - -"
+    "d ${cacheLocation} 0750 root root - -"
   ];
 
   # The media lives on the CIFS Storage Box; don't start the server until it's mounted.
@@ -117,6 +122,7 @@ in
         ports = [ "127.0.0.1:2283:2283" ];
         volumes = [
           "${mediaLocation}:/data"
+          "${cacheLocation}:/cache"
           "/etc/localtime:/etc/localtime:ro"
         ];
         environment = {

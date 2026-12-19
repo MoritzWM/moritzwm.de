@@ -156,6 +156,7 @@ in
           PAPERLESS_APPS = "allauth.socialaccount.providers.openid_connect";
           PAPERLESS_SOCIAL_AUTO_SIGNUP = "true";
           PAPERLESS_REDIRECT_LOGIN_TO_SSO = "true";
+          PAPERLESS_DISABLE_REGULAR_LOGIN = "true";
           PAPERLESS_OCR_LANGUAGE = "deu+eng";
           PAPERLESS_PRE_CONSUME_SCRIPT = "/usr/src/paperless/scripts/pre-consume.py";
           PAPERLESS_ADMIN_USER = "admin";
